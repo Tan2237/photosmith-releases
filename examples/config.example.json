@@ -1,0 +1,44 @@
+{
+  "v": 1,
+  "source": ["H:\\导入"],
+  "destination": "H:\\照片",
+  "recursive": true,
+  "layout": {
+    "directories": ["{device}", "{yyyy}", "{yyyy}{MM}{dd}"],
+    "filename": "{stem}.{ext}",
+    "fallback": { "viz": "keep_original" }
+  },
+  "mode": "move",
+  "on_same_name": "auto_rename",
+  "on_no_exif_time": "use_created",
+  "try_parse_date_from_filename": true,
+  "pair_raw_jpeg": true,
+  "routes": [
+    { "file_type": "raw", "destination": "H:\\照片 RAW" }
+  ],
+  "filters": {
+    "extensions": ["jpg", "jpeg", "dng", "arw", "cr2", "cr3", "nef", "rw2", "raf", "orf", "pef"],
+    "min_bytes": 0,
+    "exclude_keywords": ["screenshot", "缩略图"]
+  },
+  "device_rules": [
+    { "match": "(?i)^DJI_[0-9]+", "class": "drone" }
+  ],
+  "concurrency": { "read": 16, "write": 4, "delete": 2 },
+  "retry": { "max_attempts": 5, "base_delay_ms": 200, "max_delay_ms": 10000 },
+  "verify": { "mode": "header", "sample_bytes": 65536 },
+  "trash": { "enabled": true, "path": ".photosmith/trash", "retain_days": 30 },
+  "location_naming": {
+    "enabled": false,
+    "offline_only": true,
+    "language": "zh",
+    "gazetteer": "places.json",
+    "online": {
+      "endpoint": "https://nominatim.openstreetmap.org/reverse",
+      "user_agent": "photosmith/0.1.1",
+      "min_interval_ms": 1100,
+      "max_requests": 50,
+      "timeout_ms": 8000
+    }
+  }
+}

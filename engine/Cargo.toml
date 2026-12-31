@@ -1,0 +1,55 @@
+[package]
+name = "photosmith"
+version = "0.1.1"
+edition = "2021"
+rust-version = "1.85"
+description = "Cloud-mount-aware photo/video organizer engine"
+# 需要其他授权的使用方式见仓库根目录 COMMERCIAL.md。
+license = "AGPL-3.0-only"
+
+[[bin]]
+name = "photosmith"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
+blake3 = "1"
+chrono = { version = "0.4", features = ["serde"] }
+rayon = "1"
+regex = "1"
+num_cpus = "1"
+same-file = "1"
+thiserror = "2"
+kamadak-exif = "0.6"
+rusqlite = { version = "0.32", features = ["bundled"] }
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["fs", "cors"] }
+tower = { version = "0.5", features = ["util"] }
+open = "5"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "bmp", "tiff", "webp"] }
+futures-util = "0.3"
+tokio-stream = "0.1"
+http-body-util = "0.1"
+# 必须显式启用 `tls`：`rustls` 只是可选依赖名，不开 `tls` 时 ureq 会编译成
+# “no TLS backend” 并在所有 https 请求上直接失败。
+ureq = { version = "2", default-features = false, features = ["json", "tls"] }
+tao = "0.37.2"
+wry = "0.57.2"
+
+[build-dependencies]
+# 只用来给 exe 塞图标与版本资源。rsresources 在非 Windows 目标上启用会直接报错，
+# 所以按目标平台收窄，Linux 下的 CLID 构建不受影响。
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1.34"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
